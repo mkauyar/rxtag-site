@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body>
     <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -229,8 +229,13 @@
               Mesaj
               <textarea name="mesaj" rows="5" required></textarea>
             </label>
-            <button class="btn btn-primary" type="submit">E-posta uygulamasında aç</button>
-            <p class="fine">Form, iletinizi e-posta uygulamanızda hazırlar. Göndermek için onaylamanız gerekir.</p>
+            <button class="btn btn-primary" type="submit">Gönder</button>
+            <p class="fine" id="iletisim-note" hidden></p>
+            <p class="form-error" id="iletisim-error" hidden></p>
+            <p class="fine">
+              Form iletinizi doğrudan iletisim@rxtag.app adresine gönderir.
+              Ayrıntı için <a href="kvkk.html">KVKK aydınlatma metnine</a> bakın.
+            </p>
           </form>
         </div>
       </section>
@@ -239,9 +244,14 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <p>rxTAG · Eczane ilaç etiketleme</p>
-        <p><a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a></p>
+        <p class="footer-links">
+          <a href="kvkk.html">KVKK</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+        </p>
       </div>
     </footer>
-    <script src="script.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js?v=9"></script>
   </body>
 </html>

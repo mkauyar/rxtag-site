@@ -179,7 +179,14 @@ function getClient() {
   const url = String(config.supabaseUrl || "").trim();
   const anonKey = String(config.supabaseAnonKey || "").trim();
   if (!url || !anonKey || !window.supabase?.createClient) return null;
-  return window.supabase.createClient(url, anonKey);
+  return window.supabase.createClient(url, anonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: "implicit",
+    },
+  });
 }
 
 phoneInput?.addEventListener("input", () => {
@@ -249,14 +256,13 @@ form?.addEventListener("submit", async (event) => {
       .update({ phone, pharmacist_name: pharmacistName, city })
       .eq("id", data.session.user.id);
     if (profileError) throw new Error(mapAuthError(profileError.message));
-    await client.auth.signOut();
-    setMessage(formNotice, "Hesap açıldı. rxTAG uygulamasını açıp aynı bilgilerle giriş yapın.");
-    form.reset();
-    citySelect.value = "";
+    setMessage(formNotice, "Kayıt başarılı, giriş yapılıyor.");
+    await new Promise((resolve) => window.setTimeout(resolve, 1500));
+    window.location.href = "panel.html";
   } catch (caught) {
     setMessage(formError, caught instanceof Error ? caught.message : "İşlem tamamlanamadı.");
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Hesap aç";
+    submitButton.textContent = "Kayıt ol";
   }
 });

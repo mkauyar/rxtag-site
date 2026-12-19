@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Şifre sıfırlama — rxTAG</title>
+    <meta name="description" content="rxTAG hesabınızın şifresini e-posta bağlantısıyla sıfırlayın." />
+    <link rel="canonical" href="https://rxtag.app/sifre.html" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body class="auth-body">
+    <a class="skip" href="#sifre-main">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="40" height="40" alt="" />
+          <span>rxTAG</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menü
+        </button>
+        <nav id="menu" class="nav" aria-label="Sayfa">
+          <a href="index.html#tanitim">Tanıtım</a>
+          <a href="index.html#ozellikler">Özellikler</a>
+          <a href="index.html#ucretsiz">Ücretsiz</a>
+          <a href="index.html#indir">İndir</a>
+          <a href="kayit.html">Kayıt</a>
+          <a href="panel.html">Giriş</a>
+          <a href="index.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="sifre-main" class="auth-page">
+      <div class="wrap auth-layout">
+        <section class="auth-copy">
+          <p class="eyebrow">Şifre sıfırlama</p>
+          <h1>Yeni şifrenizi belirleyin.</h1>
+          <p class="lead">
+            E-postadaki bağlantı sizi bu sayfaya getirir. Yeni şifre hem sitede hem rxTAG uygulamasında
+            geçerli olur.
+          </p>
+          <p class="hero-note">Bağlantı yoksa <a href="panel.html">giriş sayfasından</a> yeniden isteyin.</p>
+        </section>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <p class="eyebrow">Güvenlik</p>
+            <h2>Şifreyi yenile</h2>
+            <p class="section-lead" id="sifre-lead">Bağlantı kontrol ediliyor.</p>
+          </div>
+          <form class="auth-form auth-form-single" id="sifre-form" hidden>
+            <label class="auth-span">
+              Yeni şifre
+              <input
+                id="sifre-next"
+                name="next"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="6"
+              />
+            </label>
+            <label class="auth-span">
+              Yeni şifre tekrar
+              <input
+                id="sifre-confirm"
+                name="confirm"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="6"
+              />
+            </label>
+            <p class="form-error auth-span" id="sifre-error" hidden></p>
+            <button class="btn btn-primary btn-lg auth-span" id="sifre-submit" type="submit">Şifreyi kaydet</button>
+          </form>
+          <p class="form-hint" id="sifre-notice" hidden></p>
+          <p class="form-error" id="sifre-blocked" hidden></p>
+          <p class="auth-switch"><a href="panel.html">Girişe dön</a></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>rxTAG · Eczane ilaç etiketleme</p>
+        <p class="footer-links">
+          <a href="kvkk.html">KVKK</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+        </p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="sifre.js"></script>
+  </body>
+</html>

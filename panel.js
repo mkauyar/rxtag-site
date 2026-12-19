@@ -21,7 +21,14 @@ function getClient() {
   const url = String(config.supabaseUrl || "").trim();
   const anonKey = String(config.supabaseAnonKey || "").trim();
   if (!url || !anonKey || !window.supabase?.createClient) return null;
-  return window.supabase.createClient(url, anonKey);
+  return window.supabase.createClient(url, anonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: "implicit",
+    },
+  });
 }
 
 function mapAuthError(message) {
@@ -30,6 +37,9 @@ function mapAuthError(message) {
     return "E-posta veya şifre hatalı.";
   }
   if (text.includes("email not confirmed")) return "E-posta onayı tamamlanmamış.";
+  if (text.includes("rate limit") || text.includes("too many")) {
+    return "Çok fazla deneme yapıldı. Biraz sonra tekrar deneyin.";
+  }
   if (text.includes("password")) return "Şifre en az 6 karakter olmalı.";
   return message || "İşlem tamamlanamadı.";
 }
@@ -200,6 +210,56 @@ logoutButton?.addEventListener("click", async () => {
   setMessage(passwordError, "");
   setMessage(passwordNotice, "");
   showLogin();
+});
+
+const forgotForm = document.querySelector("#forgot-form");
+const forgotError = document.querySelector("#forgot-error");
+const forgotNotice = document.querySelector("#forgot-notice");
+const forgotSubmit = document.querySelector("#forgot-submit");
+const loginSwitch = document.querySelector("#login-switch");
+
+function showForgot(open) {
+  if (loginForm) loginForm.hidden = open;
+  if (loginSwitch) loginSwitch.hidden = open;
+  if (forgotForm) forgotForm.hidden = !open;
+  setMessage(loginError, "");
+  setMessage(forgotError, "");
+  setMessage(forgotNotice, "");
+}
+
+document.querySelector("#forgot-open")?.addEventListener("click", () => {
+  const email = document.querySelector("#login-email")?.value || "";
+  const forgotEmail = document.querySelector("#forgot-email");
+  if (forgotEmail && email) forgotEmail.value = email;
+  showForgot(true);
+});
+
+document.querySelector("#forgot-back")?.addEventListener("click", () => showForgot(false));
+
+forgotForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setMessage(forgotError, "");
+  setMessage(forgotNotice, "");
+  const client = getClient();
+  if (!client) {
+    setMessage(forgotError, "Sıfırlama maili şu an gönderilemedi. Daha sonra tekrar deneyin.");
+    return;
+  }
+  const email = document.querySelector("#forgot-email").value.trim();
+  forgotSubmit.disabled = true;
+  forgotSubmit.textContent = "Bekleyin";
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://rxtag.app/sifre.html",
+    });
+    if (error) throw new Error(mapAuthError(error.message));
+    setMessage(forgotNotice, "Kayıtlıysa sıfırlama bağlantısı e-postanıza gönderildi. Bağlantıyı açıp yeni şifrenizi belirleyin.");
+  } catch (caught) {
+    setMessage(forgotError, caught instanceof Error ? caught.message : "Sıfırlama maili gönderilemedi.");
+  } finally {
+    forgotSubmit.disabled = false;
+    forgotSubmit.textContent = "Sıfırlama maili gönder";
+  }
 });
 
 boot();

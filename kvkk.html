@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KVKK aydınlatma metni — rxTAG</title>
+    <meta
+      name="description"
+      content="rxTAG kişisel verilerin işlenmesine ilişkin aydınlatma metni. Veri sorumlusu iletişimi iletisim@rxtag.app."
+    />
+    <link rel="canonical" href="https://rxtag.app/kvkk.html" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="40" height="40" alt="" />
+          <span>rxTAG</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menü
+        </button>
+        <nav id="menu" class="nav" aria-label="Sayfa">
+          <a href="index.html#tanitim">Tanıtım</a>
+          <a href="index.html#ozellikler">Özellikler</a>
+          <a href="index.html#ucretsiz">Ücretsiz</a>
+          <a href="index.html#indir">İndir</a>
+          <a href="kayit.html">Kayıt</a>
+          <a href="panel.html">Giriş</a>
+          <a href="index.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik" class="legal">
+      <div class="wrap legal-body">
+        <p class="eyebrow">KVKK</p>
+        <h1>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</h1>
+        <p class="legal-meta">Son güncelleme: 20 Aralık 2026</p>
+        <p>
+          Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi uyarınca
+          rxTAG sitesi ve Windows uygulaması kapsamında kişisel verilerin işlenmesi hakkında
+          bilgilendirme yapar. Ayrıntılı kullanım bilgisi
+          <a href="gizlilik.html">gizlilik sayfasındadır</a>.
+        </p>
+
+        <h2>Veri sorumlusu ve iletişim</h2>
+        <p>
+          Veri sorumlusu: rxTAG (nisan yazılım). Başvuru ve bilgi talepleri için
+          iletişim adresi
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+          şeklindedir. Telefon hattı yayımlanmamıştır.
+        </p>
+
+        <h2>İşlenen veriler</h2>
+        <p>Hesap açılırken ve hizmet kullanılırken şu veriler işlenir:</p>
+        <ul>
+          <li>E-posta adresi ve hesap şifresi</li>
+          <li>Telefon numarası</li>
+          <li>Eczacı adı</li>
+          <li>Eczane adı</li>
+          <li>Şehir</li>
+          <li>GLN</li>
+          <li>Eczanenin statik IP adresi</li>
+          <li>Cihaz kimliği, cihaz adı ve ana bilgisayar veya terminal rolü</li>
+          <li>Hesap oluşturma zamanı ve modül yetkisi</li>
+          <li>İletişim formunda ad, e-posta ve mesaj</li>
+        </ul>
+        <p>
+          Şifre, Supabase kimlik doğrulama hizmetinde saklanır. Profil kaydında düz metin şifre tutulmaz.
+          İlaç tarifi için ürün barkodu sunucuya gönderilir. Kota takibi için kullanıcıya bağlı sorgu sayısı
+          kısa süre tutulur. Sınır aşılırsa yönetici uyarısı için e-posta, GLN, eczane adı ve telefon
+          kayda alınabilir.
+        </p>
+        <p>
+          Veritabanı ve kimlik işlemleri Supabase üzerinde yürür. Şifre sıfırlama, iletişim formu ve
+          yönetici uyarı e-postaları Resend üzerinden gönderilir.
+        </p>
+
+        <h2>İşleme amaçları</h2>
+        <ul>
+          <li>Hesabın açılması, girişi ve eczane kaydının tutulması</li>
+          <li>Hesabın GLN ve statik IP ile eczane bilgisayarına bağlanması</li>
+          <li>Ana bilgisayar ve terminal cihazlarının tanınması</li>
+          <li>İlaç tarifi sorgusunun sunulması ve kötüye kullanımın sınırlanması</li>
+          <li>Şifre sıfırlama ve hizmet e-postalarının iletilmesi</li>
+          <li>İletişim formuna dönüş yapılması</li>
+        </ul>
+        <p>
+          Bu işlemler, hesabın kurulması ve hizmetin sunulması ile hizmet güvenliğinin sağlanması
+          amaçlarına dayanır. Açık rıza istenen ayrı bir pazarlama faaliyeti yoktur.
+        </p>
+
+        <h2>Yurt dışı veri aktarımı ve DPA</h2>
+        <p>
+          Supabase ve Resend, Türkiye dışında altyapı kullanabilen hizmet sağlayıcılardır.
+          Resend gönderim bölgesi Ireland olarak seçilmiş olsa da Resend, ileti içeriği ve gönderim
+          kayıtlarını Amerika Birleşik Devletleri’nde sakladığını açıklar. Supabase projesinin ana
+          veritabanı eu-west-1 (İrlanda) bölgesinde tutulur. Destek, günlük ve işletim kayıtları
+          bu bölgenin dışına çıkabilir.
+        </p>
+        <p>
+          Site GitHub Pages üzerinde yayımlanır. Uygulama güncelleme dosyaları GitHub üzerinden denetlenir.
+          Statik IP kontrolü için dış IP, ipify hizmetinden okunur. Site yazı tipi Google Fonts’tan,
+          bazı sayfalardaki giriş betiği jsDelivr üzerinden yüklenir.
+        </p>
+        <p>
+          Supabase ve Resend, müşteri verisi için veri işleme sözleşmesi (DPA) yayımlar.
+          Bu metinler, alt işleyen listesi ve standart sözleşme hükümleri sağlayıcıların kendi
+          sayfalarındadır. Yurt dışı aktarımın 6698 sayılı Kanun’un güncel hükümlerine uygunluğu,
+          sağlayıcı sözleşmeleri ve uzman değerlendirmesiyle ayrıca teyit edilmelidir. Bu sayfa
+          tek başına hukuki uygunluk belgesi değildir.
+        </p>
+
+        <h2>Reçete ve etiket verileri</h2>
+        <p>
+          Reçete ekranından okunan hasta adı, ilaç satırları ve etikete yazılan hasta bilgisi
+          rxTAG sunucusuna kaydedilmez. Bu içerik eczane bilgisayarında, etiket hazırlanırken
+          kullanılır ve yazıcıya gönderilir. Ana bilgisayar ile terminal arasındaki paylaşım
+          eczane yerel ağında kalır.
+        </p>
+        <p>
+          Hasta verisinin eczane içindeki saklanması, Medula kullanımı ve basılı etiket,
+          eczanenin kendi veri sorumluluğundadır.
+        </p>
+
+        <h2>Saklama</h2>
+        <p>
+          Hesap verileri, hesap açık kaldığı sürece tutulur. Tarife sorgu sayacı, bir günden eski
+          kayıtlar sonraki sorguda silinecek şekilde tutulur. İletişim iletisi, dönüş için
+          e-posta kutusunda kalır. Silme talebi sonuçlanınca hesap verisinin silinmesi veya
+          anonim hale getirilmesi hedeflenir. Yasal saklama zorunluluğu doğarsa ilgili süre uygulanır.
+        </p>
+
+        <h2>Veri düzeltme ve silme başvurusu</h2>
+        <p>İlgili kişi, 6698 sayılı Kanun’un 11. maddesindeki haklarını kullanabilir. Başvuru adımı şöyledir:</p>
+        <ol>
+          <li>
+            <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+            adresine, konu satırına “KVKK başvurusu” yazarak e-posta gönderin.
+          </li>
+          <li>Adınızı, hesap e-postanızı, GLN bilgisini ve talebinizi yazın. Talebiniz düzeltme, silme, bilgi alma veya işlemeye itiraz olabilir.</li>
+          <li>Başvurunun size ait olduğunu doğrulamak için hesap e-postasından yazın. Gerekirse ek doğrulama istenebilir.</li>
+          <li>Başvuru, Kanunda öngörülen süre içinde yanıtlanır. Süre, başvurunun ulaştığı tarihten itibaren en geç otuz gündür.</li>
+        </ol>
+        <p>
+          Panelden eczane adı, eczacı adı, telefon ve şehir görüntülenebilir. GLN ve statik IP
+          panelden değiştirilemez. Hesabın silinmesi için yukarıdaki e-posta başvurusu kullanılır.
+        </p>
+
+        <h2>VERBİS</h2>
+        <p>
+          Veri Sorumluları Sicili’ne kayıt yükümlülüğü, yıllık çalışan sayısı, mali bilanço,
+          defter usulü ve işlenen verinin niteliği gibi ölçütlere bağlıdır. Bu ölçütler Kurul
+          kararlarıyla değişebilir. Bu metin, rxTAG (nisan yazılım) veya eczanenin VERBİS’e kayıtlı
+          olması ya da istisna kapsamında olması yönünde kesin bir hüküm vermez.
+        </p>
+        <p>
+          Güncel durum için
+          <a href="https://www.kvkk.gov.tr/">Kişisel Verileri Koruma Kurumu</a>
+          duyuruları ile mali müşavir veya hukuk uzmanı teyidi esas alınmalıdır. Sicile kayıttan
+          istisna, aydınlatma, veri güvenliği ve başvuru yanıtlama yükümlülüklerini kaldırmaz.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>rxTAG · Eczane ilaç etiketleme</p>
+        <p class="footer-links">
+          <a href="kvkk.html" aria-current="page">KVKK</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+        </p>
+      </div>
+    </footer>
+    <script src="script.js?v=9"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gizlilik — rxTAG</title>
+    <meta
+      name="description"
+      content="rxTAG sitesi ve uygulamasında hangi verilerin nerede tutulduğunu açıklar."
+    />
+    <link rel="canonical" href="https://rxtag.app/gizlilik.html" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="40" height="40" alt="" />
+          <span>rxTAG</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menü
+        </button>
+        <nav id="menu" class="nav" aria-label="Sayfa">
+          <a href="index.html#tanitim">Tanıtım</a>
+          <a href="index.html#ozellikler">Özellikler</a>
+          <a href="index.html#ucretsiz">Ücretsiz</a>
+          <a href="index.html#indir">İndir</a>
+          <a href="kayit.html">Kayıt</a>
+          <a href="panel.html">Giriş</a>
+          <a href="index.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik" class="legal">
+      <div class="wrap legal-body">
+        <p class="eyebrow">Gizlilik</p>
+        <h1>Gizlilik bilgilendirmesi</h1>
+        <p class="legal-meta">Son güncelleme: 20 Aralık 2026</p>
+        <p>
+          Bu sayfa, rxTAG sitesi ve Windows uygulamasının veriyi nerede işlediğini özetler.
+          Kanuni aydınlatma metni
+          <a href="kvkk.html">KVKK sayfasındadır</a>.
+          Veri sorumlusu: rxTAG (nisan yazılım). İletişim adresi
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+          şeklindedir.
+        </p>
+
+        <h2>Site</h2>
+        <p>
+          Tanıtım sitesi hesap oluşturmadan gezilebilir. İletişim formu ad, e-posta ve mesajı
+          alır. Form, iletiyi Supabase Edge Function ve Resend üzerinden
+          iletisim@rxtag.app adresine gönderir. Form içeriği rxTAG veritabanına yazılmaz.
+        </p>
+        <p>
+          Kayıt, giriş ve şifre sıfırlama sayfaları Supabase kimlik doğrulamasını kullanır.
+          Oturum, tarayıcının yerel deposunda tutulabilir. Site, reklam veya ölçüm çerezi kullanmaz.
+          Yazı tipi Google Fonts’tan yüklenir. Giriş betiği bazı sayfalarda jsDelivr üzerinden gelir.
+          Barındırma GitHub Pages üzerindedir.
+        </p>
+
+        <h2>Hesap verileri</h2>
+        <p>
+          Hesap için e-posta, şifre, telefon, eczacı adı, eczane adı, şehir, GLN, statik IP ve
+          cihaz kimliği işlenir. Bu kayıtlar Supabase’te, eu-west-1 (İrlanda) bölgesinde tutulur.
+          İlk başarılı girişte görülen
+          dış IP, eczane hesabına statik IP olarak bağlanır. Sonraki girişler bu IP ile karşılaştırılır.
+        </p>
+        <p>
+          Cihaz kimliği, uygulamada üretilen rastgele bir değerdir. Cihaz adı ve ana bilgisayar
+          veya terminal rolü ile birlikte hesaba yazılır.
+        </p>
+
+        <h2>Uygulama ve yerel kayıtlar</h2>
+        <p>
+          Eczane adı, telefon, yazıcı ve etiket ayarları bilgisayarda saklanır. Ayar yedeği
+          uygulama klasörüne ve Belgeler içindeki rxTAG klasörüne yazılır. Genel etiket şablonları
+          da aynı şekilde yerelde tutulur.
+        </p>
+        <p>
+          “Beni hatırla” seçiliyse oturum ve e-posta bu bilgisayarda kalır. İlaç tarifi önbelleği
+          kısa süre bellekte tutulur, diske yazılmaz. Sık kullanılan ilaçlar, barkod ve ilaç adıyla
+          yerelde saklanabilir.
+        </p>
+
+        <h2>Reçete ve etiket</h2>
+        <p>
+          Reçete ve etiket üzerindeki hasta adı ile ilaç satırları sunucuya kaydedilmez.
+          Bu bilgiler eczane bilgisayarında etikete aktarılır. Terminal bilgisayar, etiket içeriğini
+          ana bilgisayardan yerel ağ üzerinden alır.
+        </p>
+        <p>
+          Tarife için yalnızca ürün barkodu veya ilaç adı sorgusu sunucuya gider. Karekodun
+          tamamı, seri numarası dahil, tarife sorgusuna gönderilmez. Sorgudan dönen kullanım metni
+          etikete yazılır.
+        </p>
+
+        <h2>E-posta</h2>
+        <p>
+          Şifre sıfırlama iletisi, iletişim formu ve sorgu sınırı uyarısı Resend ile gönderilir.
+          Resend, gönderim bölgesi Ireland seçilmiş olsa da müşteri verisini Amerika Birleşik
+          Devletleri’nde sakladığını açıklar.
+        </p>
+
+        <h2>Haklarınız</h2>
+        <p>
+          Düzeltme, silme ve bilgi talepleri
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+          adresine “KVKK başvurusu” konusuyla iletilir. Adımlar
+          <a href="kvkk.html">aydınlatma metninde</a>
+          yazılıdır.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>rxTAG · Eczane ilaç etiketleme</p>
+        <p class="footer-links">
+          <a href="kvkk.html">KVKK</a>
+          <a href="gizlilik.html" aria-current="page">Gizlilik</a>
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+        </p>
+      </div>
+    </footer>
+    <script src="script.js?v=9"></script>
+  </body>
+</html>

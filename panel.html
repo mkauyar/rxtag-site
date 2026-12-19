@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body class="auth-body">
     <a class="skip" href="#panel-main">İçeriğe geç</a>
@@ -92,6 +92,21 @@
             <p class="form-error auth-span" id="login-error" hidden></p>
             <button class="btn btn-primary btn-lg auth-span" id="login-submit" type="submit">Giriş yap</button>
           </form>
+          <div class="auth-switch" id="login-switch">
+            <button class="auth-text-btn" id="forgot-open" type="button">Şifremi unuttum</button>
+            <p>Hesabınız yoksa <a href="kayit.html">Kayıt ol</a></p>
+          </div>
+          <form class="auth-form auth-form-single" id="forgot-form" hidden>
+            <p class="form-hint auth-span">Kayıtlı e-postanıza şifre sıfırlama bağlantısı gönderilir.</p>
+            <label class="auth-span">
+              E-posta
+              <input id="forgot-email" name="email" type="email" autocomplete="username" required />
+            </label>
+            <p class="form-error auth-span" id="forgot-error" hidden></p>
+            <p class="form-hint auth-span" id="forgot-notice" hidden></p>
+            <button class="btn btn-primary btn-lg auth-span" id="forgot-submit" type="submit">Sıfırlama maili gönder</button>
+            <button class="auth-text-btn auth-span" id="forgot-back" type="button">Girişe dön</button>
+          </form>
         </section>
       </div>
 
@@ -166,7 +181,11 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <p>rxTAG · Eczane ilaç etiketleme</p>
-        <p><a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a></p>
+        <p class="footer-links">
+          <a href="kvkk.html">KVKK</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a>
+        </p>
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

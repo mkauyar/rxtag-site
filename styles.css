@@ -508,6 +508,30 @@ h2 {
   grid-template-columns: 1fr;
 }
 
+.auth-switch {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.auth-switch a {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.auth-text-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .panel-layout {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -572,6 +596,56 @@ h2 {
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-links a {
+  color: inherit;
+}
+
+.legal {
+  padding: 48px 0 72px;
+}
+
+.legal-body {
+  max-width: 760px;
+}
+
+.legal h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.legal h2 {
+  margin: 36px 0 10px;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.legal p,
+.legal li {
+  color: var(--muted);
+}
+
+.legal ul,
+.legal ol {
+  padding-left: 1.2rem;
+}
+
+.legal li + li {
+  margin-top: 6px;
+}
+
+.legal-meta {
+  margin-top: 0;
+  font-size: 0.92rem;
 }
 
 @media (max-width: 860px) {
