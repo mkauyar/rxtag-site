@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kullanıcı paneli — rxTAG</title>
+    <meta
+      name="description"
+      content="rxTAG hesabınıza giriş yapın, bilgilerinizi görün ve şifrenizi değiştirin."
+    />
+    <link rel="canonical" href="https://rxtag.app/panel.html" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=6" />
+  </head>
+  <body class="auth-body">
+    <a class="skip" href="#panel-main">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="40" height="40" alt="" />
+          <span>rxTAG</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menü
+        </button>
+        <nav id="menu" class="nav" aria-label="Sayfa">
+          <a href="index.html#tanitim">Tanıtım</a>
+          <a href="index.html#ozellikler">Özellikler</a>
+          <a href="index.html#ucretsiz">Ücretsiz</a>
+          <a href="index.html#indir">İndir</a>
+          <a href="kayit.html">Kayıt</a>
+          <a href="panel.html" aria-current="page">Giriş</a>
+          <a href="index.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="panel-main" class="auth-page">
+      <div class="wrap auth-layout" id="login-view">
+        <section class="auth-copy">
+          <p class="eyebrow">Kullanıcı paneli</p>
+          <h1>Hesabınıza giriş yapın.</h1>
+          <p class="lead">
+            Eczane bilgilerinizi görüntüleyin ve şifrenizi değiştirin. Aynı e-posta ve şifre rxTAG
+            uygulamasında da geçerlidir.
+          </p>
+          <ol class="auth-points">
+            <li>
+              <strong>Giriş yapın</strong>
+              <span>Kayıt olurken kullandığınız e-posta ve şifreyi yazın.</span>
+            </li>
+            <li>
+              <strong>Bilgilerinizi görün</strong>
+              <span>Eczane adı, GLN, telefon ve hesap durumu panelde listelenir.</span>
+            </li>
+            <li>
+              <strong>Şifrenizi değiştirin</strong>
+              <span>Yeni şifre hem sitede hem uygulamada geçerli olur.</span>
+            </li>
+          </ol>
+          <p class="hero-note">Hesabınız yoksa <a href="kayit.html">kayıt olun</a>.</p>
+        </section>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <p class="eyebrow">Giriş</p>
+            <h2>Panele gir</h2>
+            <p class="section-lead">Hesap bilgilerinizi görmek için giriş yapın.</p>
+          </div>
+          <form class="auth-form auth-form-single" id="login-form">
+            <label class="auth-span">
+              E-posta
+              <input id="login-email" name="email" type="email" autocomplete="username" required />
+            </label>
+            <label class="auth-span">
+              Şifre
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                minlength="6"
+              />
+            </label>
+            <p class="form-error auth-span" id="login-error" hidden></p>
+            <button class="btn btn-primary btn-lg auth-span" id="login-submit" type="submit">Giriş yap</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="wrap panel-layout" id="panel-view" hidden>
+        <section class="auth-card panel-summary">
+          <p class="eyebrow">Hesap</p>
+          <h1 id="panel-pharmacy">Eczane</h1>
+          <p class="section-lead" id="panel-email"></p>
+          <p class="panel-status" id="panel-status"></p>
+          <button class="btn btn-ghost" id="logout-button" type="button">Çıkış</button>
+        </section>
+
+        <div class="panel-stack">
+          <section class="auth-card">
+            <div class="auth-card-head">
+              <p class="eyebrow">Bilgiler</p>
+              <h2>Hesap bilgileri</h2>
+              <p class="section-lead">GLN ve statik IP bu ekrandan değiştirilemez.</p>
+            </div>
+            <dl class="panel-info" id="panel-info"></dl>
+          </section>
+
+          <section class="auth-card">
+            <div class="auth-card-head">
+              <p class="eyebrow">Güvenlik</p>
+              <h2>Şifre değiştir</h2>
+              <p class="section-lead">Yeni şifre en az 6 karakter olmalı.</p>
+            </div>
+            <form class="auth-form auth-form-single" id="password-form">
+              <label class="auth-span">
+                Mevcut şifre
+                <input
+                  id="current-password"
+                  name="current"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  minlength="6"
+                />
+              </label>
+              <label>
+                Yeni şifre
+                <input
+                  id="new-password"
+                  name="next"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  minlength="6"
+                />
+              </label>
+              <label>
+                Yeni şifre tekrar
+                <input
+                  id="confirm-password"
+                  name="confirm"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  minlength="6"
+                />
+              </label>
+              <p class="form-error auth-span" id="password-error" hidden></p>
+              <p class="form-hint auth-span" id="password-notice" hidden></p>
+              <button class="btn btn-primary auth-span" id="password-submit" type="submit">Şifreyi güncelle</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>rxTAG · Eczane ilaç etiketleme</p>
+        <p><a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a></p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

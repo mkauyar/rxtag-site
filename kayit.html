@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Üye kaydı — rxTAG</title>
+    <meta
+      name="description"
+      content="rxTAG 1 dakikada üye olun. Kayıt formu uygulamadaki üye kayıt formu ile aynıdır."
+    />
+    <link rel="canonical" href="https://rxtag.app/kayit.html" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=6" />
+  </head>
+  <body class="auth-body">
+    <a class="skip" href="#kayit-form">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.png" width="40" height="40" alt="" />
+          <span>rxTAG</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menü
+        </button>
+        <nav id="menu" class="nav" aria-label="Sayfa">
+          <a href="index.html#tanitim">Tanıtım</a>
+          <a href="index.html#ozellikler">Özellikler</a>
+          <a href="index.html#ucretsiz">Ücretsiz</a>
+          <a href="index.html#indir">İndir</a>
+          <a href="kayit.html" aria-current="page">Kayıt</a>
+          <a href="panel.html">Giriş</a>
+          <a href="index.html#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="wrap auth-layout">
+        <section class="auth-copy">
+          <p class="eyebrow">Üye kaydı</p>
+          <h1>Eczane hesabınızı açın.</h1>
+          <p class="lead">
+            Kayıt formu, rxTAG uygulamasındaki üye kayıt formu ile aynıdır. Hesap GLN ve eczane
+            bilgileriyle açılır.
+          </p>
+          <ol class="auth-points">
+            <li>
+              <strong>Bilgileri girin</strong>
+              <span>rxTAG sizden bir belge istemez. Temel bilgiler yeterlidir.</span>
+            </li>
+            <li>
+              <strong>Hesabı açın</strong>
+              <span>Kayıt tamamlanınca aynı e-posta ve şifre uygulamada da geçerlidir.</span>
+            </li>
+            <li>
+              <strong>Programa giriş yapın</strong>
+              <span>İlk giriş eczane bilgisayarından yapılır. Eczaneninizin Statik IP adresi o anda bağlanır.</span>
+              <span>Ip değişikliği için lütfen iletişime geçin.</span>
+            </li>
+          </ol>
+          <p class="hero-note">Şu an tamamen ücretsiz. </p>
+        </section>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <p class="eyebrow">Hesap bilgileri</p>
+            <h2>Kayıt ol</h2>
+            <p class="section-lead">Formu doldurun ve anında kaydolun.</p>
+          </div>
+          <form class="auth-form" id="kayit-form">
+            <label>
+              E-posta
+              <input id="auth-email" name="email" type="email" autocomplete="username" required />
+            </label>
+            <label>
+              Şifre
+              <input
+                id="auth-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="6"
+              />
+            </label>
+            <label>
+              Eczane adı
+              <input id="auth-pharmacy" name="pharmacy" type="text" required />
+            </label>
+            <label>
+              Eczacı adı
+              <input id="auth-pharmacist" name="pharmacist" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              Telefon numarası
+              <input
+                id="auth-phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+                maxlength="10"
+                placeholder="5xxxxxxxxx"
+              />
+            </label>
+            <label>
+              Şehir
+              <select id="auth-city" name="city" required>
+                <option value="">Şehir seçin</option>
+              </select>
+            </label>
+            <label class="auth-span">
+              GLN
+              <input
+                id="auth-gln"
+                name="gln"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+                minlength="13"
+                maxlength="13"
+                pattern="\d{13}"
+                placeholder="Eczane GLN"
+              />
+            </label>
+            <p class="form-error auth-span" id="gln-error" hidden></p>
+            <p class="form-hint auth-span" id="gln-warning" hidden></p>
+            <p class="form-error auth-span" id="form-error" hidden></p>
+            <p class="form-hint auth-span" id="form-notice" hidden></p>
+            <button class="btn btn-primary btn-lg auth-span" id="kayit-submit" type="submit">Hesap aç</button>
+          </form>
+          <p class="fine">
+            Hesabı açtıktan sonra rxTAG uygulamasını eczane bilgisayarından açıp aynı bilgilerle giriş
+            yapın. Bilgilerinizi görmek için <a href="panel.html">kullanıcı paneline</a> girebilirsiniz.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>rxTAG · Eczane ilaç etiketleme</p>
+        <p><a href="mailto:iletisim@rxtag.app">iletisim@rxtag.app</a></p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="kayit.js"></script>
+  </body>
+</html>
